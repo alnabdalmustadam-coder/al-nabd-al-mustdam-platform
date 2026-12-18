@@ -1,4 +1,3 @@
-import { createDraftId } from '@/lib/client-draft-id';
 import type { QuizData } from '@/types';
 
 export function createCourseQuizDraft(): QuizData {
@@ -6,7 +5,7 @@ export function createCourseQuizDraft(): QuizData {
     title: '',
     passingScore: 70,
     questions: [{
-      id: `q-${createDraftId()}`,
+      id: `q-${crypto.randomUUID()}`,
       question: '',
       options: ['', '', '', ''],
       correctIndex: 0,
