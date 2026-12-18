@@ -71,7 +71,7 @@ export default function CoursesShowcase() {
       : courseList.filter((c) => c.category === selectedCategory);
 
   return (
-    <section className="pt-24 pb-40 relative bg-white border-b border-slate-100">
+    <section className="home-block pt-24 pb-40 relative bg-white border-b border-slate-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <motion.div
@@ -79,7 +79,7 @@ export default function CoursesShowcase() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="text-center mb-16"
+          className="text-center mb-8 lg:mb-12"
         >
           <span className="text-[#5CB07C] text-xs sm:text-sm font-bold mb-4 tracking-wide bg-white/90 shadow-sm border border-slate-200/80 inline-block px-5 py-2 rounded-full backdrop-blur-md">
             أحدث دورات المعهد
@@ -93,7 +93,7 @@ export default function CoursesShowcase() {
         </motion.div>
 
         {/* Category Tabs */}
-        <div className="premium-tabs flex items-center justify-center gap-3 mb-12 flex-wrap">
+        <div className="premium-tabs flex items-center justify-center gap-2 mb-8 flex-wrap">
           {courseCategories
             .filter((c) => courseList.some((course) => c.key === "all" || course.category === c.key))
             .map((cat) => (
@@ -137,7 +137,7 @@ export default function CoursesShowcase() {
             </>
           ) : (
             filtered.map((course, i) => (
-              <CourseCard key={course.id} course={course} index={i} />
+              <CourseCard home key={course.id} course={course} index={i} />
             ))
           )}
         </div>
@@ -152,11 +152,11 @@ export default function CoursesShowcase() {
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
-            className="text-center mt-16"
+            className="text-center mt-9 lg:mt-12"
           >
             <Link
               href="/courses"
-              className="inline-flex items-center gap-2 text-[#173A7C] hover:text-[#1E4D9D] transition-colors text-base font-bold group bg-[#173A7C]/5 hover:bg-[#173A7C]/10 px-6 py-3 rounded-full"
+              className="home-action inline-flex items-center gap-2 text-[#173A7C] hover:text-[#1E4D9D] transition-colors text-base font-bold group bg-[#173A7C]/5 hover:bg-[#173A7C]/10 px-6 py-3 rounded-full"
             >
               عرض جميع الدورات
               <svg className="w-5 h-5 rtl:rotate-180 transform transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>

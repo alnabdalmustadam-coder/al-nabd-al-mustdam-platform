@@ -1,12 +1,12 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
   Menu, X, Home, Info, BookOpen, Briefcase,
   Users, UserCheck, Phone, ChevronDown, FileText, ChevronLeft, User,
-  ShoppingCart, Heart, LayoutDashboard, LogOut, Settings, Crown, Shield
+  ShoppingCart, Heart, LayoutDashboard, LogOut, Settings, Crown, Shield, LogIn
 } from "lucide-react";
 import Button from "@/components/ui/Button";
 import { useCart } from "@/context/CartContext";
@@ -39,6 +39,42 @@ const navLinks = [
   },
   { label: "تواصل معنا", href: "/contact", icon: Phone },
 ];
+
+// The native top layer keeps the mobile drawer above every fixed widget.
+function HomeDrawer({ home, open, close, children }: { home: boolean; open: boolean; close: () => void; children: ReactNode }) {
+  const ref = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    const dialog = ref.current;
+    if (!home || !dialog || !open) return;
+    dialog.showModal();
+    return () => dialog.close();
+  }, [home, open]);
+
+  useEffect(() => {
+    if (!home || !open) return;
+    const desktop = window.matchMedia("(min-width: 64rem)");
+    const onResize = () => { if (desktop.matches) close(); };
+    desktop.addEventListener("change", onResize);
+    return () => desktop.removeEventListener("change", onResize);
+  }, [home, open, close]);
+
+  if (!home) return children;
+
+  return (
+    <dialog
+      ref={ref}
+      className="home-drawer"
+      aria-label="القائمة الرئيسية"
+      onCancel={close}
+      onClick={(event) => {
+        if (event.target instanceof Element && event.target.closest("a")) close();
+      }}
+    >
+      {children}
+    </dialog>
+  );
+}
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -111,7 +147,8 @@ export default function Navbar() {
 
     updateAuth();
 
-    const handleProfileUpdate = (e: any) => {
+    const handleProfileUpdate = (e: Event) => {
+      if (!(e instanceof CustomEvent)) return;
       if (e?.detail) {
         if (e.detail.avatarUrl !== undefined) setLocalUserAvatar(e.detail.avatarUrl || null);
         if (e.detail.fullName) setLocalUserName(e.detail.fullName);
@@ -182,17 +219,24 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  useEffect(() => {
+  // Reset menu state before painting a different route.
+  const [menuPath, setMenuPath] = useState(pathname);
+  if (menuPath !== pathname) {
+    setMenuPath(pathname);
     setMobileOpen(false);
     setMegaMenuOpen(false);
     setMobileMegaMenuOpen(false);
-  }, [pathname]);
+  }
 
   const isDarkPage = false;
+
+  const isHome = pathname === "/";
+  const closeMenu = useCallback(() => setMobileOpen(false), []);
 
   return (
     <>
       <nav
+        data-home={isHome || undefined}
         data-scrolled={scrolled ? "true" : "false"}
         className={`premium-navbar fixed top-0 inset-x-0 z-50 transition-all duration-500 font-[family-name:var(--font-cairo)] ${
           isDarkPage ? "premium-navbar-dark" : "premium-navbar-light"
@@ -540,6 +584,7 @@ export default function Navbar() {
                   ? "text-slate-300 hover:text-white"
                   : "text-[#173A7C] hover:text-[#0D2B61]"
               }`}
+              aria-expanded={mobileOpen}
               aria-label="القائمة"
             >
               {mobileOpen ? <X className="w-7 h-7" /> : <Menu className="w-7 h-7" />}
@@ -548,177 +593,186 @@ export default function Navbar() {
         </div>
       </nav>
 
-      {/* Mobile Menu */}
-      <div
-        className={`fixed inset-0 z-[60] lg:hidden transition-all duration-500 ${
-          mobileOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
-        }`}
-      >
+      <HomeDrawer home={isHome} open={mobileOpen} close={closeMenu}>
         <div
-          className="absolute inset-0 bg-slate-900/40 backdrop-blur-sm"
-          onClick={() => setMobileOpen(false)}
-        />
-
-        <div
-          className={`absolute top-0 right-0 h-full w-[85%] max-w-sm bg-white shadow-2xl
-            transform transition-transform duration-500 flex flex-col font-[family-name:var(--font-cairo)] ${
-              mobileOpen ? "translate-x-0" : "translate-x-full"
-            }`}
+          className={`fixed inset-0 z-[60] lg:hidden transition-all duration-500 ${
+            mobileOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+          }`}
         >
-          <div className="p-6 border-b border-slate-100 flex justify-between items-center bg-slate-50/50">
-            <img src="/logo.svg" alt="TTi Logo" className="h-10 w-auto object-contain" />
-            <button aria-label="إغلاق" onClick={() => setMobileOpen(false)} className="text-slate-500 hover:text-red-500 bg-white p-2 rounded-full shadow-sm">
-              <X className="w-6 h-6" />
-            </button>
-          </div>
+          <div
+            className="absolute inset-0 bg-slate-900/40 backdrop-blur-sm"
+            onClick={() => setMobileOpen(false)}
+          />
 
-          <div className="p-6 flex flex-col gap-2 flex-1 overflow-y-auto">
-            {/* Mobile Wishlist Link */}
-            <Link
-              href="/dashboard/student/wishlist"
-              className="flex items-center justify-between px-4 py-3 rounded-xl bg-rose-50/70 text-rose-700 font-black text-sm mb-2"
-            >
-              <div className="flex items-center gap-2.5">
-                <Heart className="w-4 h-4 fill-rose-500 text-rose-500" />
-                <span>قائمة المفضلة</span>
-              </div>
-              <span className="bg-rose-200/80 text-rose-900 px-2 py-0.5 rounded-full text-xs font-black">
-                {wishlistCount}
-              </span>
-            </Link>
+          <div
+            className={`drawer-panel absolute top-0 right-0 h-full w-[85%] max-w-sm bg-white shadow-2xl
+              transform transition-transform duration-500 flex flex-col font-[family-name:var(--font-cairo)] ${
+                mobileOpen ? "translate-x-0" : "translate-x-full"
+              }`}
+          >
+            <div className="drawer-heading p-6 border-b border-slate-100 flex justify-between items-center bg-slate-50/50">
+              <img src="/logo.svg" alt="النبض المستدام" className="h-10 w-auto object-contain" />
+              {isHome && (
+                <svg aria-hidden="true" viewBox="0 0 150 30" fill="none" className="w-1/3 text-emerald-600">
+                  <path d="M0 15H51L56 12L61 15H66L71 25L77 3L84 21L89 15H150" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+                </svg>
+              )}
+              <button aria-label="إغلاق" onClick={() => setMobileOpen(false)} className="text-slate-500 hover:text-red-500 bg-white p-2 rounded-full shadow-sm">
+                <X className="w-6 h-6" />
+              </button>
+            </div>
 
-            {navLinks.map((link) => {
-              const Icon = link.icon;
-              const isActive = pathname === link.href || (link.hasMegaMenu && pathname.startsWith('/trainees'));
+            <div className="drawer-links p-6 flex flex-col gap-2 flex-1 overflow-y-auto">
+              {/* Mobile Wishlist Link */}
+              <Link
+                href="/dashboard/student/wishlist"
+                className="flex items-center justify-between px-4 py-3 rounded-xl bg-rose-50/70 text-rose-700 font-black text-sm mb-2"
+              >
+                <div className="flex items-center gap-2.5">
+                  <Heart className="w-4 h-4 fill-rose-500 text-rose-500" />
+                  <span>قائمة المفضلة</span>
+                </div>
+                <span className="bg-rose-200/80 text-rose-900 px-2 py-0.5 rounded-full text-xs font-black">
+                  {wishlistCount}
+                </span>
+              </Link>
 
-              if (link.hasMegaMenu) {
-                return (
-                  <div key={link.label} className="flex flex-col border-b border-slate-100 pb-2 mb-2">
-                    <button
-                      onClick={() => setMobileMegaMenuOpen(!mobileMegaMenuOpen)}
-                      className={`premium-nav-link flex items-center justify-between px-4 py-3 rounded-xl text-base font-black transition-all w-full ${
-                        isActive || mobileMegaMenuOpen
-                          ? "bg-gradient-to-r from-[#173A7C]/10 via-[#1E4D9D]/10 to-[#5CB07C]/10 border border-[#173A7C]/10 text-[#173A7C]"
-                          : "text-[#173A7C] hover:bg-[#173A7C]/5"
-                      }`}
-                    >
-                      <span className="flex items-center gap-3">
-                        <Icon className={`w-5 h-5 ${isActive || mobileMegaMenuOpen ? "text-[#173A7C]" : "text-[#173A7C]/55"}`} />
-                        <span className="text-[#173A7C]">
-                          {link.label}
+              {navLinks.map((link) => {
+                const Icon = link.icon;
+                const isActive = pathname === link.href || (link.hasMegaMenu && pathname.startsWith('/trainees'));
+
+                if (link.hasMegaMenu) {
+                  return (
+                    <div key={link.label} className="flex flex-col border-b border-slate-100 pb-2 mb-2">
+                      <button
+                        aria-expanded={mobileMegaMenuOpen}
+                        onClick={() => setMobileMegaMenuOpen(!mobileMegaMenuOpen)}
+                        className={`premium-nav-link flex items-center justify-between px-4 py-3 rounded-xl text-base font-black transition-all w-full ${
+                          isActive || mobileMegaMenuOpen
+                            ? "bg-gradient-to-r from-[#173A7C]/10 via-[#1E4D9D]/10 to-[#5CB07C]/10 border border-[#173A7C]/10 text-[#173A7C]"
+                            : "text-[#173A7C] hover:bg-[#173A7C]/5"
+                        }`}
+                      >
+                        <span className="flex items-center gap-3">
+                          <Icon className={`w-5 h-5 ${isActive || mobileMegaMenuOpen ? "text-[#173A7C]" : "text-[#173A7C]/55"}`} />
+                          <span className="text-[#173A7C]">
+                            {link.label}
+                          </span>
                         </span>
-                      </span>
-                      <ChevronLeft className={`w-5 h-5 transition-transform duration-300 ${mobileMegaMenuOpen ? '-rotate-90 text-[#173A7C]' : 'text-slate-400'}`} />
-                    </button>
+                        <ChevronLeft className={`w-5 h-5 transition-transform duration-300 ${mobileMegaMenuOpen ? '-rotate-90 text-[#173A7C]' : 'text-slate-400'}`} />
+                      </button>
 
-                    {/* Mobile Extracted Menu */}
-                    <div className={`overflow-hidden transition-all duration-300 ${mobileMegaMenuOpen ? "max-h-[800px] opacity-100 mt-2" : "max-h-0 opacity-0"}`}>
-                      <div className="flex flex-col gap-1 pr-6 border-r-2 border-[#173A7C]/10 mr-4">
-                        {megaMenuItems.map((item, idx) => (
-                          <Link
-                            key={idx}
-                            href={item.href}
-                            className="p-2.5 text-sm font-bold text-slate-600 hover:text-[#173A7C] hover:bg-slate-50 rounded-lg block"
-                          >
-                            {item.label}
-                          </Link>
-                        ))}
+                      {/* Mobile Extracted Menu */}
+                      <div inert={!mobileMegaMenuOpen} className={`overflow-hidden transition-all duration-300 ${mobileMegaMenuOpen ? "max-h-[800px] opacity-100 mt-2" : "max-h-0 opacity-0"}`}>
+                        <div className="flex flex-col gap-1 pr-6 border-r-2 border-[#173A7C]/10 mr-4">
+                          {megaMenuItems.map((item, idx) => (
+                            <Link
+                              key={idx}
+                              href={item.href}
+                              className="p-2.5 text-sm font-bold text-slate-600 hover:text-[#173A7C] hover:bg-slate-50 rounded-lg block"
+                            >
+                              {item.label}
+                            </Link>
+                          ))}
+                        </div>
                       </div>
                     </div>
-                  </div>
-                );
-              }
+                  );
+                }
 
-              return (
-                <Link
-                  key={link.label}
-                  href={link.href}
-                  className={`premium-nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-base font-black transition-all ${
-                    isActive
-                      ? "bg-gradient-to-r from-[#173A7C]/10 via-[#1E4D9D]/10 to-[#5CB07C]/10 border border-[#173A7C]/10 text-[#173A7C]"
-                      : "text-[#173A7C] hover:bg-[#173A7C]/5"
-                  }`}
-                >
-                  <Icon className={`w-5 h-5 ${isActive ? "text-[#173A7C]" : "text-[#173A7C]/55"}`} />
-                  <span className="text-[#173A7C]">
-                    {link.label}
-                  </span>
-                </Link>
-              );
-            })}
-          </div>
-
-          <div className="p-5 border-t border-slate-100 bg-slate-50/70 flex flex-col gap-3">
-            {authLoading ? (
-              <div className="w-full h-11 rounded-xl bg-slate-200/70 animate-pulse" />
-            ) : localUserEmail ? (
-              <div className="space-y-3">
-                <div className={`flex items-center gap-3 p-3 rounded-2xl border shadow-xs ${
-                  userRole === 'ADMIN' ? "bg-amber-50/60 border-amber-200" : "bg-white border-slate-200/80"
-                }`}>
-                  <div className={`w-11 h-11 rounded-full overflow-hidden shrink-0 flex items-center justify-center ${
-                    userRole === 'ADMIN'
-                      ? "bg-gradient-to-br from-[#0B1A3B] to-[#173A7C] ring-2 ring-amber-300 text-amber-300"
-                      : userRole === 'INSTRUCTOR'
-                      ? "bg-gradient-to-br from-[#173A7C] to-[#5CB07C] ring-2 ring-emerald-400 text-white"
-                      : "bg-[#173A7C]/10 ring-2 ring-[#173A7C]/20 text-[#173A7C]"
-                  }`}>
-                    {localUserAvatar ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img
-                        src={localUserAvatar}
-                        alt=""
-                        className="w-full h-full object-cover object-top"
-                        referrerPolicy="no-referrer"
-                        crossOrigin="anonymous"
-                      />
-                    ) : userRole === 'ADMIN' ? (
-                      <Crown className="w-5 h-5 text-amber-300" />
-                    ) : userRole === 'INSTRUCTOR' ? (
-                      <UserCheck className="w-5 h-5 text-emerald-200" />
-                    ) : (
-                      <User className="w-5 h-5 text-[#173A7C]" />
-                    )}
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <h4 className="text-xs font-black text-slate-900 truncate">
-                      {localUserName || (userRole === 'ADMIN' ? 'المدير العام (Super Admin)' : 'مستخدم معتمد')}
-                    </h4>
-                    <p className="text-[10px] text-slate-500 font-bold truncate">{localUserEmail}</p>
-                    <span className={`inline-block mt-0.5 text-[9px] font-black px-2 py-0.5 rounded-full border ${
-                      userRole === 'ADMIN'
-                        ? "bg-amber-100 text-amber-900 border-amber-300"
-                        : userRole === 'INSTRUCTOR'
-                        ? "bg-emerald-50 text-emerald-800 border-emerald-200"
-                        : "bg-blue-50 text-[#173A7C] border-blue-200/60"
-                    }`}>
-                      {userRole === 'ADMIN' ? '👑 مدير المنصة (Super Admin)' : userRoleLabel}
-                    </span>
-                  </div>
-                </div>
-                <div className="grid grid-cols-2 gap-2">
-                  <Button href={userDashboardUrl} size="sm" className="w-full justify-center text-xs font-black">
-                    <LayoutDashboard className="w-3.5 h-3.5 ml-1.5" />
-                    {userRole === 'ADMIN' ? 'لوحة الإدارة' : 'لوحة التحكم'}
-                  </Button>
-                  <button
-                    type="button"
-                    onClick={handleLogout}
-                    className="w-full py-2.5 rounded-xl border border-rose-200 bg-rose-50 text-rose-700 text-xs font-black hover:bg-rose-100 transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+                return (
+                  <Link
+                    key={link.label}
+                    aria-current={isActive ? "page" : undefined}
+                    href={link.href}
+                    className={`premium-nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-base font-black transition-all ${
+                      isActive
+                        ? "bg-gradient-to-r from-[#173A7C]/10 via-[#1E4D9D]/10 to-[#5CB07C]/10 border border-[#173A7C]/10 text-[#173A7C]"
+                        : "text-[#173A7C] hover:bg-[#173A7C]/5"
+                    }`}
                   >
-                    <LogOut className="w-3.5 h-3.5" />
-                    تسجيل الخروج
-                  </button>
+                    <Icon className={`w-5 h-5 ${isActive ? "text-[#173A7C]" : "text-[#173A7C]/55"}`} />
+                    <span className="text-[#173A7C]">
+                      {link.label}
+                    </span>
+                  </Link>
+                );
+              })}
+            </div>
+
+            <div className="drawer-account p-5 border-t border-slate-100 bg-slate-50/70 flex flex-col gap-3">
+              {authLoading ? (
+                <div className="w-full h-11 rounded-xl bg-slate-200/70 animate-pulse" />
+              ) : localUserEmail ? (
+                <div className="space-y-3">
+                  <div className={`flex items-center gap-3 p-3 rounded-2xl border shadow-xs ${
+                    userRole === 'ADMIN' ? "bg-amber-50/60 border-amber-200" : "bg-white border-slate-200/80"
+                  }`}>
+                    <div className={`w-11 h-11 rounded-full overflow-hidden shrink-0 flex items-center justify-center ${
+                      userRole === 'ADMIN'
+                        ? "bg-gradient-to-br from-[#0B1A3B] to-[#173A7C] ring-2 ring-amber-300 text-amber-300"
+                        : userRole === 'INSTRUCTOR'
+                        ? "bg-gradient-to-br from-[#173A7C] to-[#5CB07C] ring-2 ring-emerald-400 text-white"
+                        : "bg-[#173A7C]/10 ring-2 ring-[#173A7C]/20 text-[#173A7C]"
+                    }`}>
+                      {localUserAvatar ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img
+                          src={localUserAvatar}
+                          alt=""
+                          className="w-full h-full object-cover object-top"
+                          referrerPolicy="no-referrer"
+                          crossOrigin="anonymous"
+                        />
+                      ) : userRole === 'ADMIN' ? (
+                        <Crown className="w-5 h-5 text-amber-300" />
+                      ) : userRole === 'INSTRUCTOR' ? (
+                        <UserCheck className="w-5 h-5 text-emerald-200" />
+                      ) : (
+                        <User className="w-5 h-5 text-[#173A7C]" />
+                      )}
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <h4 className="text-xs font-black text-slate-900 truncate">
+                        {localUserName || (userRole === 'ADMIN' ? 'المدير العام (Super Admin)' : 'مستخدم معتمد')}
+                      </h4>
+                      <p className="text-[10px] text-slate-500 font-bold truncate">{localUserEmail}</p>
+                      <span className={`inline-block mt-0.5 text-[9px] font-black px-2 py-0.5 rounded-full border ${
+                        userRole === 'ADMIN'
+                          ? "bg-amber-100 text-amber-900 border-amber-300"
+                          : userRole === 'INSTRUCTOR'
+                          ? "bg-emerald-50 text-emerald-800 border-emerald-200"
+                          : "bg-blue-50 text-[#173A7C] border-blue-200/60"
+                      }`}>
+                        {userRole === 'ADMIN' ? '👑 مدير المنصة (Super Admin)' : userRoleLabel}
+                      </span>
+                    </div>
+                  </div>
+                  <div className="grid grid-cols-2 gap-2">
+                    <Button href={userDashboardUrl} size="sm" className="w-full justify-center text-xs font-black">
+                      <LayoutDashboard className="w-3.5 h-3.5 ml-1.5" />
+                      {userRole === 'ADMIN' ? 'لوحة الإدارة' : 'لوحة التحكم'}
+                    </Button>
+                    <button
+                      type="button"
+                      onClick={handleLogout}
+                      className="w-full py-2.5 rounded-xl border border-rose-200 bg-rose-50 text-rose-700 text-xs font-black hover:bg-rose-100 transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+                    >
+                      <LogOut className="w-3.5 h-3.5" />
+                      تسجيل الخروج
+                    </button>
+                  </div>
                 </div>
-              </div>
-            ) : (
-              <Button href="/auth/login" className="w-full text-center justify-center">
-                تسجيل الدخول
-              </Button>
-            )}
+              ) : (
+                <Button href="/auth/login" className="w-full text-center justify-center">
+                  {isHome && <LogIn size={18} aria-hidden="true" />}
+                  تسجيل الدخول
+                </Button>
+              )}
+            </div>
           </div>
         </div>
-      </div>
+      </HomeDrawer>
     </>
   );
 }

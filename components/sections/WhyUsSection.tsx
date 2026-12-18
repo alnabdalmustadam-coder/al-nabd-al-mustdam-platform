@@ -67,7 +67,7 @@ const features = [
 
 export default function WhyUsSection() {
   return (
-    <section className="relative overflow-hidden bg-[linear-gradient(180deg,#f8fbff_0%,#ffffff_45%,#f4faf7_100%)] py-20 sm:py-24 lg:py-28">
+    <section className="home-block relative overflow-hidden bg-[linear-gradient(180deg,#f8fbff_0%,#ffffff_45%,#f4faf7_100%)] py-20 sm:py-24 lg:py-28">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#173A7C]/15 to-transparent" />
       <div className="pointer-events-none absolute -right-48 top-12 h-[520px] w-[520px] rounded-full bg-[#173A7C]/[0.055] blur-[110px]" />
       <div className="pointer-events-none absolute -left-40 bottom-0 h-[480px] w-[480px] rounded-full bg-[#5CB07C]/[0.08] blur-[110px]" />

@@ -35,9 +35,11 @@ export default function ClientLayoutWrapper({ children }: { children: React.Reac
     <>
       <Navbar />
       <main className="flex-1 w-full max-w-full overflow-x-clip">{children}</main>
-      <Footer />
-      <WhatsAppFloat />
-      <MarketplaceFloat />
+      <Footer home={pathname === "/"} />
+      <div className={pathname === "/" ? "home-floats contents" : "contents"}>
+        <WhatsAppFloat />
+        <MarketplaceFloat />
+      </div>
     </>
   );
 }

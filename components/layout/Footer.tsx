@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Mail, Phone, MapPin, Clock, MessageCircle, ChevronLeft } from "lucide-react";
+import { Mail, Phone, MapPin, Clock, MessageCircle, ChevronLeft, BadgeCheck } from "lucide-react";
 import NELCBadge from "@/components/ui/NELCBadge";
 import { SITE_CONTACT } from "@/data/siteContact";
 
@@ -31,9 +31,9 @@ const supportLinks = [
   { label: "نظام التنبيهات", href: "/notifications" },
 ];
 
-export default function Footer() {
+export default function Footer({ home = false }: { home?: boolean }) {
   return (
-    <footer className="relative bg-[#0A162B] text-slate-200 pt-16 sm:pt-20 pb-10 overflow-hidden font-[family-name:var(--font-cairo)]" dir="rtl">
+    <footer data-home={home || undefined} className="relative bg-[#0A162B] text-slate-200 pt-16 sm:pt-20 pb-10 overflow-hidden font-[family-name:var(--font-cairo)]" dir="rtl">
       {/* Signature Brand Navy Gradient Background */}
       <div className="absolute inset-0 bg-gradient-to-br from-[#0A162B] via-[#0E2242] to-[#173A7C] pointer-events-none" />
       <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-[#5CB07C]/15 rounded-full blur-[150px] pointer-events-none -translate-y-1/3 translate-x-1/4" />
@@ -55,7 +55,7 @@ export default function Footer() {
             <p className="text-xs sm:text-sm text-slate-300 font-medium mt-1.5">شراكات استراتيجية واعتمادات رسمية لضمان أعلى معايير الجودة التدريبية</p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 sm:gap-6 max-w-5xl mx-auto">
+          <div className="partner-list grid grid-cols-1 sm:grid-cols-3 gap-5 sm:gap-6 max-w-5xl mx-auto">
             {[
               {
                 src: "/logo1-national-elearning.webp",
@@ -81,7 +81,7 @@ export default function Footer() {
                 className="group relative rounded-3xl p-6 sm:p-7 bg-white/[0.08] hover:bg-white/[0.14] border border-white/15 hover:border-emerald-400/40 backdrop-blur-md transition-all duration-300 flex flex-col items-center text-center shadow-xl hover:shadow-2xl hover:-translate-y-1.5"
               >
                 {/* Direct Large Logo Display with clear, bold presentation */}
-                <div className="w-full h-28 sm:h-36 flex items-center justify-center mb-4 bg-white rounded-2xl p-3 sm:p-4 shadow-md group-hover:shadow-lg transition-all duration-300">
+                <div className="partner-mark w-full h-28 sm:h-36 flex items-center justify-center mb-4 bg-white rounded-2xl p-3 sm:p-4 shadow-md group-hover:shadow-lg transition-all duration-300">
                   <img
                     src={partner.src}
                     alt={partner.alt}
@@ -93,6 +93,7 @@ export default function Footer() {
                   {partner.name}
                 </h4>
                 <span className="text-[11px] sm:text-xs font-bold text-emerald-300 bg-emerald-950/70 border border-emerald-400/30 px-3 py-1 rounded-full shadow-xs">
+                  {home && <BadgeCheck size={14} aria-hidden="true" />}
                   {partner.badge}
                 </span>
               </div>
@@ -292,7 +293,7 @@ export default function Footer() {
             <h3 className="text-xs sm:text-sm font-black text-slate-200 tracking-wider">التراخيص والاعتمادات الرسمية</h3>
           </div>
 
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          <div className="official-licenses grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
             {[
               { label: "السجل التجاري", number: "7051493539", org: "وزارة التجارة", color: "#5CB07C" },
               { label: "الرقم الضريبي", number: "314195012200003", org: "هيئة الزكاة والضريبة والجمارك", color: "#0C8983" },
@@ -305,7 +306,7 @@ export default function Footer() {
               >
                 <p className="text-[10px] sm:text-[11px] font-bold text-slate-300 mb-1 group-hover:text-white transition-colors">{license.org}</p>
                 <h4 className="text-xs sm:text-[13px] font-black text-white mb-1.5">{license.label}</h4>
-                <span className="text-xs sm:text-[13px] font-mono font-black block tracking-wider" dir="ltr" style={{ color: license.color }}>
+                <span className="text-xs sm:text-[13px] font-mono font-black block tracking-wider" dir="ltr" style={{ color: home ? `color-mix(in srgb, ${license.color} 50%, white)` : license.color }}>
                   {license.number}
                 </span>
               </div>

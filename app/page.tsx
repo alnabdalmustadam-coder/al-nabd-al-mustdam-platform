@@ -1,3 +1,4 @@
+import "./home.css";
 import HeroSection from "@/components/sections/HeroSection";
 import CoursesShowcase from "@/components/sections/CoursesShowcase";
 import PremiumCourseHighlights from "@/components/sections/PremiumCourseHighlights";
@@ -11,7 +12,7 @@ import NewsletterSection from "@/components/sections/NewsletterSection";
 
 export default function HomePage() {
   return (
-    <>
+    <div className="nabd-home">
       <HeroSection />
       <CoursesShowcase />
       <PremiumCourseHighlights />
@@ -22,6 +23,6 @@ export default function HomePage() {
       <LatestBlogSection />
       <CtaSection />
       <NewsletterSection />
-    </>
+    </div>
   );
 }

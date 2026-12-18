@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Award, BadgeCheck, Building2, CheckCircle2 } from "lucide-react";
+import { Award, BadgeCheck, CheckCircle2 } from "lucide-react";
 
 interface Partner {
   name: string;
@@ -73,7 +73,7 @@ const renderCard = (partner: Partner, key: string) => (
 
 export default function PartnersLogos() {
   return (
-    <section className="pt-20 sm:pt-24 pb-28 sm:pb-32 relative overflow-hidden bg-gradient-to-b from-white via-slate-50/60 to-white">
+    <section className="home-block pt-20 sm:pt-24 pb-28 sm:pb-32 relative overflow-hidden bg-gradient-to-b from-white via-slate-50/60 to-white">
       {/* Background Decor */}
       <div className="absolute top-0 left-1/4 w-[600px] h-[600px] bg-[#173A7C]/[0.03] rounded-full blur-[160px] pointer-events-none" />
       <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-[#5CB07C]/[0.04] rounded-full blur-[140px] pointer-events-none" />

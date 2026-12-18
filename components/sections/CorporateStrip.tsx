@@ -6,7 +6,7 @@ import { Building2, ArrowLeft, SlidersHorizontal, ShieldCheck, BarChart3 } from 
 
 export default function CorporateStrip() {
   return (
-    <section className="py-24 relative overflow-hidden bg-gradient-to-br from-white via-slate-50 to-[#173A7C]/5">
+    <section className="home-block py-24 relative overflow-hidden bg-gradient-to-br from-white via-slate-50 to-[#173A7C]/5">
       {/* Background Soft Glows */}
       <div className="absolute top-0 right-0 -m-32 w-[500px] h-[500px] bg-[#173A7C]/5 rounded-full blur-[120px] pointer-events-none" />
       <div className="absolute bottom-0 left-0 -m-32 w-[400px] h-[400px] bg-[#5CB07C]/5 rounded-full blur-[120px] pointer-events-none" />
@@ -20,7 +20,7 @@ export default function CorporateStrip() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="relative bg-white/70 backdrop-blur-2xl rounded-[2.5rem] border border-white/60 ring-1 ring-inset ring-slate-100/50 shadow-[0_25px_60px_-15px_rgba(23,58,124,0.1)] overflow-hidden p-10 sm:p-14 lg:p-16"
+          className="relative bg-white/70 backdrop-blur-2xl rounded-[2.5rem] border border-white/60 ring-1 ring-inset ring-slate-100/50 shadow-[0_25px_60px_-15px_rgba(23,58,124,0.1)] overflow-hidden px-4 py-7 sm:p-10 lg:p-12"
         >
           {/* Top Accent Stripe */}
           <div className="absolute top-0 left-0 w-full h-[3px] bg-gradient-to-r from-transparent via-[#5CB07C] to-transparent opacity-60" />
@@ -29,10 +29,10 @@ export default function CorporateStrip() {
           <div className="absolute -top-16 -right-16 w-48 h-48 bg-[#5CB07C]/8 rounded-full blur-3xl pointer-events-none" />
           <div className="absolute -bottom-16 -left-16 w-40 h-40 bg-[#173A7C]/8 rounded-full blur-3xl pointer-events-none" />
 
-          <div className="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-10">
+          <div className="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-6">
             
             {/* Left: Icon + Content */}
-            <div className="flex-1 text-center lg:text-right">
+            <div className="w-full min-w-0 flex-1 text-center lg:text-right">
               <div className="flex flex-col lg:flex-row items-center lg:items-start gap-6">
                 
                 {/* Icon */}
@@ -43,7 +43,7 @@ export default function CorporateStrip() {
                   </div>
                 </div>
 
-                <div>
+                <div className="w-full">
                   <h2 className="section-main-title-premium leading-[1.3] mb-3">
                     هل تبحث عن تدريب <span className="gradient-text">لفريقك</span>؟
                   </h2>
@@ -52,11 +52,11 @@ export default function CorporateStrip() {
                   </p>
 
                   {/* Feature Pills */}
-                  <div className="flex flex-wrap justify-center lg:justify-start gap-3 mt-6">
+                  <div className="grid grid-cols-2 sm:flex sm:flex-wrap justify-center lg:justify-start gap-2 mt-5">
                     {[
                       { icon: ShieldCheck, label: "شهادات معتمدة" },
-                      { icon: BarChart3, label: "تقارير أداء شاملة" },
                       { icon: SlidersHorizontal, label: "برامج مخصصة" },
+                      { icon: BarChart3, label: "تقارير أداء شاملة" },
                     ].map((item, i) => (
                       <motion.span
                         key={i}
@@ -64,7 +64,7 @@ export default function CorporateStrip() {
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ delay: 0.3 + i * 0.1, duration: 0.4 }}
-                        className="inline-flex items-center gap-2 bg-[#173A7C]/5 border border-[#173A7C]/10 text-[#173A7C] text-xs font-bold px-4 py-2 rounded-full"
+                        className="last:col-span-2 inline-flex justify-center items-center gap-1.5 bg-[#173A7C]/5 border border-[#173A7C]/10 text-[#173A7C] text-xs font-bold px-1 sm:px-3 py-2.5 rounded-xl"
                       >
                         <item.icon className="w-3.5 h-3.5 text-[#5CB07C]" />
                         {item.label}
@@ -81,12 +81,12 @@ export default function CorporateStrip() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.3, duration: 0.5 }}
-              className="flex-shrink-0"
+              className="w-full lg:w-auto shrink-0"
             >
               <Button
                 href="/corporate"
                 size="lg"
-                className="whitespace-nowrap px-10 py-5 text-lg shadow-xl shadow-[#173A7C]/15 hover:shadow-2xl hover:shadow-[#173A7C]/25 rounded-full transition-all duration-300 hover:scale-105"
+                className="home-action home-primary w-full"
               >
                 اكتشف خطط الشركات
                 <ArrowLeft className="w-5 h-5" />

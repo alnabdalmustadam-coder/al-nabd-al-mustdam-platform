@@ -3,16 +3,17 @@
 import { motion } from "framer-motion";
 import Button from "@/components/ui/Button";
 import { ArrowLeft, Rocket, GraduationCap, Users, Award, MessageCircle } from "lucide-react";
+import { homeStats } from "@/data/homeStats";
 
 const stats = [
-  { icon: GraduationCap, value: "+50", label: "دورة تدريبية" },
-  { icon: Users, value: "+5000", label: "متدرب" },
-  { icon: Award, value: "+30", label: "شهادة معتمدة" },
+  { icon: GraduationCap, value: homeStats.courses, label: "دورة تدريبية" },
+  { icon: Users, value: homeStats.trainees, label: "متدرب" },
+  { icon: Award, value: homeStats.certificates, label: "شهادة معتمدة" },
 ];
 
 export default function CtaSection() {
   return (
-    <section className="py-28 relative overflow-hidden bg-gradient-to-br from-white via-slate-50 to-[#173A7C]/5">
+    <section className="home-block py-28 relative overflow-hidden bg-gradient-to-br from-white via-slate-50 to-[#173A7C]/5">
       {/* Section-wide Ornament Background (bg.webp) */}
       <div className="absolute inset-0 flex items-center justify-center opacity-[0.05] pointer-events-none overflow-hidden z-0">
         <img 
@@ -61,43 +62,18 @@ export default function CtaSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="section-desc-premium max-w-2xl mx-auto mb-12"
+          className="section-desc-premium max-w-2xl mx-auto mb-8"
         >
           انضم إلى آلاف المتدربين الذين غيّروا مسارهم المهني مع النبض المستدام. سجّل الآن واحصل على شهادات معتمدة.
         </motion.p>
-
-        {/* CTA Buttons */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-          className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16"
-        >
-          <Button
-            href="/courses"
-            size="lg"
-            className="whitespace-nowrap min-w-[220px] justify-center px-10 py-5 text-lg rounded-full shadow-xl shadow-[#173A7C]/15 hover:shadow-2xl hover:shadow-[#173A7C]/25 transition-all duration-300 hover:scale-105"
-          >
-            تصفح الدورات
-            <ArrowLeft className="w-5 h-5" />
-          </Button>
-          <a
-            href="/contact"
-            className="inline-flex items-center justify-center gap-2 min-w-[220px] px-10 py-5 text-lg font-bold text-[#173A7C] bg-white border border-slate-200 rounded-full hover:border-[#173A7C]/30 hover:bg-[#173A7C]/5 transition-all duration-300 hover:scale-105 shadow-sm"
-          >
-            تواصل معنا
-            <MessageCircle className="w-5 h-5" />
-          </a>
-        </motion.div>
 
         {/* Stats Row */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-          className="grid grid-cols-3 items-start justify-center gap-2 sm:gap-8 lg:gap-16 w-full max-w-3xl mx-auto"
+          transition={{ duration: 0.6, delay: 0.3 }}
+          className="grid grid-cols-3 items-start justify-center gap-2 sm:gap-8 lg:gap-16 w-full max-w-xl mx-auto"
         >
           {stats.map((stat, i) => {
             const StatIcon = stat.icon;
@@ -107,12 +83,37 @@ export default function CtaSection() {
                   <StatIcon className="w-5 h-5 sm:w-7 sm:h-7 text-white" strokeWidth={1.5} />
                 </div>
                 <div className="flex flex-col items-center text-center">
-                  <div className="hero-stat-number mb-1 sm:mb-2">{stat.value}</div>
+                  <div dir="ltr" className="hero-stat-number mb-1 sm:mb-2">{stat.value}</div>
                   <div className="text-slate-500 text-[10px] sm:text-sm font-bold tracking-tight">{stat.label}</div>
                 </div>
               </div>
             );
           })}
+        </motion.div>
+
+        {/* CTA Buttons */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.4 }}
+          className="home-actions home-final-actions"
+        >
+          <Button
+            href="/courses"
+            size="lg"
+            className="home-action home-primary"
+          >
+            تصفح الدورات
+            <ArrowLeft className="w-4 h-4" />
+          </Button>
+          <a
+            href="/contact"
+            className="home-action home-secondary"
+          >
+            تواصل معنا
+            <MessageCircle className="w-4 h-4" />
+          </a>
         </motion.div>
       </div>
 

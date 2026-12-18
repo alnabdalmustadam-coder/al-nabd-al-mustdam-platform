@@ -94,7 +94,7 @@ const corporateCourses = [
 
 export default function PremiumCourseHighlights() {
   return (
-    <section className="py-28 relative overflow-hidden bg-gradient-to-b from-white via-slate-50/80 to-white">
+    <section className="home-block py-28 relative overflow-hidden bg-gradient-to-b from-white via-slate-50/80 to-white">
       {/* Background Decor — Premium */}
       <div className="absolute top-0 right-0 -m-32 w-[500px] h-[500px] bg-[#173A7C]/[0.05] rounded-full blur-[120px] pointer-events-none"></div>
       <div className="absolute bottom-0 left-0 -m-32 w-[400px] h-[400px] bg-[#5CB07C]/[0.06] rounded-full blur-[100px] pointer-events-none"></div>
@@ -105,7 +105,7 @@ export default function PremiumCourseHighlights() {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center mb-20"
+          className="text-center mb-9 lg:mb-14"
         >
           <span className="section-badge-glass mb-6">
             <Building2 aria-hidden="true" className="w-4 h-4 text-[#5CB07C]" strokeWidth={2.5} />
@@ -184,11 +184,11 @@ export default function PremiumCourseHighlights() {
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
-          className="text-center mt-16"
+          className="text-center mt-9 lg:mt-12"
         >
           <a
-            href="/corporate-courses"
-            className="inline-flex items-center gap-3 bg-gradient-to-r from-[#173A7C] to-[#1E4D9D] text-white border border-[#173A7C] transition-all duration-300 text-sm font-bold px-8 py-4 rounded-full shadow-[0_4px_15px_rgba(23,58,124,0.25)] hover:shadow-[0_8px_30px_rgba(23,58,124,0.35)] hover:-translate-y-0.5 group/btn"
+            href="/corporate#courses-section"
+            className="home-action inline-flex items-center gap-3 bg-gradient-to-r from-[#173A7C] to-[#1E4D9D] text-white border border-[#173A7C] transition-all duration-300 text-sm font-bold px-8 py-4 rounded-full shadow-[0_4px_15px_rgba(23,58,124,0.25)] hover:shadow-[0_8px_30px_rgba(23,58,124,0.35)] hover:-translate-y-0.5 group/btn"
           >
             جميع دورات الشركات
             <ArrowRight className="w-4 h-4 rtl:-scale-x-100 group-hover/btn:-translate-x-1 transition-transform" />

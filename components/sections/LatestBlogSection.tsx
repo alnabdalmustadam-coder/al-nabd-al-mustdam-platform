@@ -1,14 +1,14 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { BookOpen, Calendar, ArrowLeft, Clock, ChevronLeft } from "lucide-react";
+import { BookOpen, Calendar, Clock, ChevronLeft } from "lucide-react";
 import Link from "next/link";
 import { CardImage } from '@/components/ui/CardImage';
 import { blogPosts } from "@/data/blogPosts";
 
 export default function LatestBlogSection() {
   return (
-    <section className="pt-24 pb-36 relative overflow-hidden bg-gradient-to-b from-white via-slate-50/50 to-white">
+    <section className="home-block pt-24 pb-36 relative overflow-hidden bg-gradient-to-b from-white via-slate-50/50 to-white">
       {/* Background Soft Glows */}
       <div className="absolute top-0 right-1/4 w-[500px] h-[500px] bg-[#173A7C]/[0.03] rounded-full blur-[140px] pointer-events-none" />
       <div className="absolute bottom-0 left-1/4 w-[400px] h-[400px] bg-[#5CB07C]/[0.03] rounded-full blur-[120px] pointer-events-none" />

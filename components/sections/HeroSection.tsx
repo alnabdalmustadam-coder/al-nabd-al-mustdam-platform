@@ -3,8 +3,9 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import Button from "@/components/ui/Button";
-import { Building2, ChevronRight, ChevronLeft, Compass, CreditCard, FileText } from "lucide-react";
+import { Building2, ChevronRight, ChevronLeft, BookOpen, CreditCard, FileText } from "lucide-react";
 import { usePublicCourses } from "@/lib/hooks/use-public-courses";
+import { homeStats } from "@/data/homeStats";
 
 const typewriterWords = ["التقني", "الإداري", "الرقمي", "اللغوي", "القيادي"];
 const heroButtonIconClass = "w-4 h-4 sm:w-5 sm:h-5 lg:w-3.5 lg:h-3.5 xl:w-4 xl:h-4 2xl:w-5 2xl:h-5 shrink-0";
@@ -64,7 +65,7 @@ export default function HeroSection() {
   };
 
   return (
-    <section className="relative min-h-screen lg:h-[100vh] flex flex-col items-center justify-start lg:justify-center overflow-x-hidden overflow-y-auto bg-[#F8FAFC] pt-[4.5rem] sm:pt-24 pb-24 lg:pt-20 lg:pb-0 w-full max-w-full">
+    <section className="home-hero relative lg:min-h-svh flex flex-col items-center justify-start lg:justify-center overflow-hidden bg-[#F8FAFC] pt-[4.5rem] sm:pt-24 pb-12 lg:pt-24 lg:pb-24 w-full max-w-full">
 
       {/* Particle Grid */}
       <div className="particles-grid opacity-60 pointer-events-none" />
@@ -80,7 +81,7 @@ export default function HeroSection() {
       </div>
 
       {/* Hero Content Container */}
-      <div className="relative z-10 w-full max-w-[1700px] mx-auto px-3 sm:px-6 lg:px-6 xl:px-12 2xl:px-16 flex flex-col lg:flex-row items-center lg:items-stretch justify-center gap-4 sm:gap-10 lg:gap-4 xl:gap-8 min-h-0 lg:min-h-[450px] xl:min-h-[550px] py-1 sm:py-8 lg:py-16 xl:py-20 pointer-events-none mt-0 lg:mt-0 xl:mt-4 translate-y-0 lg:-translate-y-[3vh]">
+      <div className="relative z-10 w-full max-w-[1700px] mx-auto px-3 sm:px-6 lg:px-6 xl:px-12 2xl:px-16 flex flex-col lg:flex-row items-center lg:items-stretch justify-center gap-4 sm:gap-10 lg:gap-4 xl:gap-8 min-h-0 lg:min-h-[450px] xl:min-h-[550px] py-1 sm:py-8 lg:py-4 xl:py-5 pointer-events-none mt-0 lg:mt-0">
 
         {/* Left Side in LTR / Right Side in RTL (Course Card) */}
         <div className="w-full max-w-[500px] lg:max-w-none lg:w-[30.5%] xl:w-[30%] 2xl:w-[29.5%] order-3 lg:order-1 flex items-stretch justify-center pointer-events-none mb-0 lg:mb-0">
@@ -91,7 +92,7 @@ export default function HeroSection() {
             transition={{ delay: 0.3, duration: 0.7 }}
             onMouseEnter={() => setIsPaused(true)}
             onMouseLeave={() => setIsPaused(false)}
-            className="hero-fixed-side-card hero-course-copy-card w-full h-full text-right pointer-events-auto bg-white/40 backdrop-blur-md p-6 sm:p-10 lg:p-6 xl:p-8 2xl:p-10 rounded-[2rem] sm:rounded-[2.5rem] lg:rounded-[1.5rem] xl:rounded-[2rem] border border-white/60 shadow-xl grid grid-rows-[auto_minmax(0,1fr)_auto] gap-4 sm:gap-6 lg:gap-4 xl:gap-5 cursor-pointer"
+            className="hero-fixed-side-card hero-course-copy-card w-full h-full text-right pointer-events-auto bg-white/40 backdrop-blur-md p-6 sm:p-10 lg:p-6 xl:p-8 2xl:p-10 rounded-[2rem] sm:rounded-[2.5rem] lg:rounded-[1.5rem] xl:rounded-[2rem] border border-[#173A7C]/15 shadow-xl grid grid-rows-[auto_minmax(0,1fr)_auto] gap-4 sm:gap-6 lg:gap-4 xl:gap-5 cursor-pointer"
           >
             <h2 className="hero-course-title-premium">
               {heroCourse?.title || "استكشف مسارك التدريبي"}
@@ -103,7 +104,7 @@ export default function HeroSection() {
               </p>
             </div>
 
-            <Button href={heroCourse ? `/courses/${heroCourse.slug}` : "/courses"} variant="secondary" className="bg-white/80 backdrop-blur-md border border-slate-200 text-[#173A7C] hover:bg-white text-sm sm:text-lg lg:text-[11px] xl:text-sm 2xl:text-lg font-bold h-12 sm:h-14 lg:h-10 xl:h-14 2xl:h-16 shadow-md w-full transition-transform hover:scale-[1.02] whitespace-nowrap flex items-center justify-center">
+            <Button href={heroCourse ? `/courses/${heroCourse.slug}` : "/courses"} variant="secondary" className="home-action home-secondary">
               <CreditCard className={heroButtonIconClass} aria-hidden="true" focusable="false" />
               <span>{heroCourse ? "اشترك الآن وادفع بالتقسيط" : "استعرض الدورات"}</span>
             </Button>
@@ -118,21 +119,26 @@ export default function HeroSection() {
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8 }}
-            className="flex-1 relative bg-white/50 backdrop-blur-[40px] border border-white/60 shadow-[0_40px_80px_-20px_rgba(23,58,124,0.12)] rounded-[2rem] sm:rounded-[2.5rem] lg:rounded-[1.5rem] xl:rounded-[2rem] 2xl:rounded-[3rem] p-4 sm:p-10 lg:p-6 xl:p-10 w-full flex flex-col justify-center items-center overflow-hidden transition-all duration-700 hover:shadow-[0_50px_100px_-20px_rgba(23,58,124,0.2)] hover:-translate-y-1 group min-h-0"
+            className="flex-1 relative bg-white/50 backdrop-blur-[40px] border border-[#173A7C]/15 shadow-[0_40px_80px_-20px_rgba(23,58,124,0.12)] rounded-[2rem] sm:rounded-[2.5rem] lg:rounded-[1.5rem] xl:rounded-[2rem] 2xl:rounded-[3rem] p-4 sm:p-10 lg:p-6 xl:p-10 w-full flex flex-col justify-center items-center overflow-hidden transition-all duration-700 hover:shadow-[0_50px_100px_-20px_rgba(23,58,124,0.2)] hover:-translate-y-1 group min-h-0"
           >
             <div className="absolute top-0 left-0 w-full h-1/2 bg-gradient-to-b from-white/60 to-transparent pointer-events-none rounded-t-[2.5rem] lg:rounded-t-[1.5rem] xl:rounded-t-[2rem] 2xl:rounded-t-[3rem]" />
             <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-1000 pointer-events-none" />
 
             <div className="relative z-10 text-center w-full">
               {/* Subtitle */}
-              <p className="text-[#5CB07C] text-xs sm:text-sm lg:text-[10px] xl:text-xs 2xl:text-sm font-bold mb-3 sm:mb-6 lg:mb-3 xl:mb-5 tracking-wide bg-white/80 shadow-sm border border-white/90 inline-block px-3 sm:px-5 lg:px-2 xl:px-4 py-1.5 sm:py-2 lg:py-1 xl:py-1.5 rounded-full backdrop-blur-md">
+              <p className="home-signature">
                 منصة النبض المستدام للتدريب المهني
+                <svg viewBox="0 0 320 24" preserveAspectRatio="none" aria-hidden="true">
+                  <path id="home-wave" pathLength="320" d="M0 12H119L126 9L132 12H140L146 18L153 2L161 22L168 8L174 12H184L191 10L198 12H320" />
+                  <use href="#home-wave" />
+                </svg>
               </p>
 
               {/* Main Title */}
               <h1 className="hero-main-title-premium mb-3 sm:mb-6 lg:mb-4 xl:mb-6">
-                ابدأ رحلتك نحو
-                <br className="hidden sm:block lg:hidden xl:block" />
+                ابدأ رحلتك
+                <br />
+                نحو{" "}
                 <span className="gradient-text sm:mt-2 lg:mt-1 xl:mt-2 inline-block">التميز المهني</span>
               </h1>
 
@@ -146,12 +152,12 @@ export default function HeroSection() {
               </div>
 
               {/* CTAs */}
-              <div className="flex flex-col sm:flex-row items-stretch justify-center gap-3 sm:gap-4 lg:gap-2 xl:gap-4 w-full px-1 lg:px-0">
-                <Button href="/courses" size="lg" className="flex-1 w-full h-12 sm:h-14 lg:h-10 xl:h-12 2xl:h-14 text-sm sm:text-lg lg:text-[11px] xl:text-sm 2xl:text-lg font-bold border border-white/20 px-2 sm:px-8 lg:px-1 xl:px-4 transition-transform hover:scale-[1.02] whitespace-nowrap flex items-center justify-center">
-                  <Compass className={heroButtonIconClass} aria-hidden="true" focusable="false" />
+              <div className="home-actions">
+                <Button href="/courses" size="lg" className="home-action home-primary">
+                  <BookOpen className={heroButtonIconClass} aria-hidden="true" focusable="false" />
                   <span>استكشف الدورات</span>
                 </Button>
-                <Button href="/corporate" variant="secondary" size="lg" className="flex-1 w-full h-12 sm:h-14 lg:h-10 xl:h-12 2xl:h-14 text-sm sm:text-lg lg:text-[11px] xl:text-sm 2xl:text-lg font-bold bg-white/80 backdrop-blur-md border border-white/80 px-2 sm:px-8 lg:px-1 xl:px-4 transition-transform hover:scale-[1.02] whitespace-nowrap flex items-center justify-center">
+                <Button href="/corporate" variant="secondary" size="lg" className="home-action home-secondary">
                   <Building2 className={heroButtonIconClass} aria-hidden="true" focusable="false" />
                   <span>دورات الشركات</span>
                 </Button>
@@ -164,7 +170,7 @@ export default function HeroSection() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.6, duration: 0.8 }}
-            className="w-full relative bg-white/50 backdrop-blur-[40px] border border-white/60 shadow-[0_20px_50px_-10px_rgba(23,58,124,0.1)] rounded-[1.5rem] sm:rounded-[2rem] lg:rounded-[1.25rem] xl:rounded-[1.5rem] p-4 sm:p-6 lg:p-3 xl:p-5 flex flex-row items-center justify-around gap-2 sm:gap-6 lg:gap-2 xl:gap-4 transition-all duration-700 hover:shadow-[0_30px_60px_-10px_rgba(23,58,124,0.18)] hover:-translate-y-0.5 group shrink-0"
+            className="w-full relative bg-white/50 backdrop-blur-[40px] border border-[#173A7C]/15 shadow-[0_20px_50px_-10px_rgba(23,58,124,0.1)] rounded-[1.5rem] sm:rounded-[2rem] lg:rounded-[1.25rem] xl:rounded-[1.5rem] p-4 sm:p-6 lg:p-3 xl:p-5 flex flex-row items-center justify-around gap-2 sm:gap-6 lg:gap-2 xl:gap-4 transition-all duration-700 hover:shadow-[0_30px_60px_-10px_rgba(23,58,124,0.18)] hover:-translate-y-0.5 group shrink-0"
           >
             <div className="absolute top-0 left-0 w-full h-1/2 bg-gradient-to-b from-white/50 to-transparent pointer-events-none rounded-t-[1.5rem] lg:rounded-t-[1.25rem] xl:rounded-t-[1.5rem]" />
 
@@ -176,8 +182,8 @@ export default function HeroSection() {
                 </svg>
               </div>
               <div className="flex flex-col text-right w-auto">
-                <span className="hero-stat-number mb-0.5">+50</span>
-                <span className="text-[10px] sm:text-sm lg:text-[8px] xl:text-[11px] 2xl:text-sm text-slate-600 font-bold tracking-wide">دورة معتمدة</span>
+                <span className="hero-stat-number mb-0.5" dir="ltr">{homeStats.courses}</span>
+                <span className="text-[10px] sm:text-sm lg:text-[8px] xl:text-[11px] 2xl:text-sm text-slate-600 font-bold tracking-wide">دورة تدريبية</span>
               </div>
             </div>
 
@@ -192,7 +198,7 @@ export default function HeroSection() {
                 </svg>
               </div>
               <div className="flex flex-col text-right w-auto">
-                <span className="hero-stat-number mb-0.5">+5000</span>
+                <span className="hero-stat-number mb-0.5" dir="ltr">{homeStats.trainees}</span>
                 <span className="text-[10px] sm:text-sm lg:text-[8px] xl:text-[11px] 2xl:text-sm text-slate-600 font-bold tracking-wide">متدرب ومتدربة</span>
               </div>
             </div>
@@ -208,34 +214,27 @@ export default function HeroSection() {
             transition={{ delay: 0.5, duration: 0.7 }}
             onMouseEnter={() => setIsPaused(true)}
             onMouseLeave={() => setIsPaused(false)}
-            className="hero-fixed-side-card relative w-full h-full grid grid-rows-[minmax(0,1fr)_auto] pointer-events-auto bg-white/40 backdrop-blur-md rounded-[2rem] sm:rounded-[2.5rem] lg:rounded-[1.5rem] xl:rounded-[2rem] border border-white/60 shadow-xl cursor-pointer"
+            className="hero-fixed-side-card home-poster pointer-events-auto"
           >
-            <div className="relative isolate min-h-0 overflow-hidden rounded-t-[2rem] sm:rounded-t-[2.5rem] lg:rounded-t-[1.5rem] xl:rounded-t-[2rem]">
-              <img src={heroCourse?.image || "/logo.webp"} alt={heroCourse?.title || "النبض المستدام"} className="absolute inset-0 block w-full h-full object-fill" />
-            </div>
-
-            <div className="relative px-6 pb-6 pt-4 sm:px-10 sm:pb-10 sm:pt-6 lg:px-6 lg:pb-6 lg:pt-4 xl:px-8 xl:pb-8 xl:pt-5 2xl:px-10 2xl:pb-10">
-              <div aria-hidden="true" className="absolute top-0 inset-x-6 sm:inset-x-10 lg:inset-x-6 xl:inset-x-8 2xl:inset-x-10 border-t border-[#173A7C]/8" />
-              <Button href={heroCourse ? `/courses/${heroCourse.slug}` : "/courses"} variant="secondary" className="bg-white/80 backdrop-blur-md border border-slate-200 text-[#173A7C] hover:bg-white text-sm sm:text-lg lg:text-[11px] xl:text-sm 2xl:text-lg font-bold h-12 sm:h-14 lg:h-10 xl:h-14 2xl:h-16 shadow-md w-full transition-transform hover:scale-[1.02] whitespace-nowrap flex items-center justify-center">
-                <FileText className={heroButtonIconClass} aria-hidden="true" focusable="false" />
-                <span>{heroCourse ? "تفاصيل الدورة" : "استعرض الدورات"}</span>
-              </Button>
-            </div>
-
-            {/* Badges positioned cleanly on all screen sizes */}
-            <div className="absolute top-2 right-2 sm:-top-5 sm:-right-5 lg:-top-3 lg:-right-3 xl:-top-5 xl:-right-5 px-3 sm:px-5 lg:px-2 xl:px-4 py-1.5 sm:py-2 lg:py-1 xl:py-1.5 bg-white/90 backdrop-blur-[30px] rounded-xl sm:rounded-2xl lg:rounded-lg xl:rounded-xl shadow-[0_15px_40px_rgba(23,58,124,0.15)] border border-white hover:-translate-y-1 hover:scale-105 transition-all duration-300 flex items-center justify-center z-30">
-              <img src="/tabby.webp" alt="Tabby" className="h-6 sm:h-8 lg:h-4 xl:h-6 2xl:h-8 w-auto object-contain drop-shadow-sm" />
-            </div>
-            <div className="absolute bottom-2 left-2 sm:-bottom-5 sm:-left-5 lg:-bottom-3 lg:-left-3 xl:-bottom-5 xl:-left-5 px-3 sm:px-5 lg:px-2 xl:px-4 py-1.5 sm:py-2 lg:py-1 xl:py-1.5 bg-white/90 backdrop-blur-[30px] rounded-xl sm:rounded-2xl lg:rounded-lg xl:rounded-xl shadow-[0_15px_40px_rgba(23,58,124,0.15)] border border-white hover:-translate-y-1 hover:scale-105 transition-all duration-300 flex items-center justify-center z-30">
-              <img src="/Tamara.webp" alt="Tamara" className="h-6 sm:h-8 lg:h-4 xl:h-6 2xl:h-8 w-auto object-contain drop-shadow-sm" />
-            </div>
+            <img className="poster-backdrop" src={heroCourse?.image || "/logo.webp"} alt="" aria-hidden="true" />
+            <img className="poster-art" src={heroCourse?.image || "/logo.webp"} alt={heroCourse?.title || "النبض المستدام"} />
+            {heroCourse && (
+              <>
+                <img src="/tabby.webp" alt="Tabby" className="poster-tabby" />
+                <img src="/Tamara.webp" alt="Tamara" className="poster-tamara" />
+              </>
+            )}
+            <Button href={heroCourse ? `/courses/${heroCourse.slug}` : "/courses"} variant="secondary" className="poster-details">
+              <FileText size={17} aria-hidden="true" />
+              <span>{heroCourse ? "تفاصيل الدورة" : "الدورات"}</span>
+            </Button>
           </motion.div>
         </div>
 
       </div>
 
       {/* Carousel Controls Container */}
-      <div className="relative mt-8 mb-16 lg:mt-0 lg:mb-0 lg:absolute lg:bottom-4 xl:bottom-8 left-0 right-0 lg:left-1/2 lg:right-auto lg:-translate-x-1/2 flex items-center justify-center gap-4 sm:gap-6 lg:gap-3 xl:gap-6 z-30 pointer-events-auto mx-auto w-fit bg-white/80 lg:bg-white/40 backdrop-blur-md px-6 sm:px-8 py-2.5 sm:py-3 lg:px-4 lg:py-1.5 xl:px-6 xl:py-2 rounded-full border border-white/70 shadow-lg">
+      <div className="relative mt-8 lg:mt-0 lg:mb-0 lg:absolute lg:bottom-4 xl:bottom-8 left-0 right-0 lg:left-1/2 lg:right-auto lg:-translate-x-1/2 flex items-center justify-center gap-4 sm:gap-6 lg:gap-3 xl:gap-6 z-30 pointer-events-auto mx-auto w-fit bg-white/80 lg:bg-white/40 backdrop-blur-md px-6 sm:px-8 py-2.5 sm:py-3 lg:px-4 lg:py-1.5 xl:px-6 xl:py-2 rounded-full border border-white/70 shadow-lg">
         <button aria-label="الشريحة السابقة" onClick={prevSlide} disabled={heroCourses.length < 2} className="w-10 h-10 sm:w-12 sm:h-12 lg:w-8 lg:h-8 xl:w-10 xl:h-10 rounded-full bg-white/95 hover:bg-[#173A7C] hover:text-white backdrop-blur-xl flex items-center justify-center text-[#173A7C] transition-all shadow-md group/btn ring-2 ring-white/50">
           <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6 lg:w-4 lg:h-4 xl:w-5 xl:h-5 group-hover/btn:scale-110 transition-transform" />
         </button>
