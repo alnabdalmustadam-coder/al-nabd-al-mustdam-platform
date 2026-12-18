@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import nodemailer from "nodemailer";
+import nodemailer from "contact-mailer";
 import { checkRateLimit } from '@/lib/security/rate-limit';
 import { SITE_CONTACT } from '@/data/siteContact';
 

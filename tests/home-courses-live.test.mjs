@@ -62,9 +62,9 @@ function mountShowcase() {
       },
     },
     'react/jsx-runtime': { jsx, jsxs: jsx, Fragment: 'Fragment' },
-    'next/link': { default: 'Link' },
+    'next/link': { __esModule: true, default: 'Link' },
     'framer-motion': { motion: { div: 'motion.div' } },
-    '@/components/ui/CourseCard': { default: 'CourseCard' },
+    '@/components/ui/CourseCard': { __esModule: true, default: 'CourseCard' },
     '@/components/ui/CardSkeleton': { CourseCardSkeleton: 'CourseCardSkeleton' },
     '@/data/courses': {
       courseCategories: [{ key: 'all', label: 'الكل' }, { key: 'corporate', label: 'إدارة وأعمال' }],

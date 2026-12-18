@@ -5,7 +5,7 @@ export interface ImageOptimizationOptions {
   maxWidth?: number;
   maxHeight?: number;
   quality?: number;
-  fit?: keyof sharp.FitEnum;
+  fit?: keyof typeof sharp.fit;
 }
 
 /**
@@ -23,7 +23,7 @@ export async function optimizeToWebp(
     fit = 'inside',
   } = options;
 
-  let pipeline = sharp(inputBuffer, { failOnError: false })
+  let pipeline = sharp(inputBuffer, { failOn: 'none' })
     .rotate(); // Automatically orient based on EXIF data
 
   const metadata = await pipeline.metadata();
@@ -66,7 +66,7 @@ export async function optimizeToWebp(
  * Scales to standard 400x400 square cover with sharp WebP compression (~25-50KB)
  */
 export async function optimizeAvatarToWebp(inputBuffer: Buffer): Promise<Buffer> {
-  const res = await sharp(inputBuffer, { failOnError: false })
+  const res = await sharp(inputBuffer, { failOn: 'none' })
     .rotate()
     .resize(400, 400, {
       fit: 'cover',
